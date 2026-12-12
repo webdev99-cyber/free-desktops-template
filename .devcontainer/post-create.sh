@@ -22,6 +22,22 @@ gtk-icon-theme-name=Papirus
 gtk-font-name=Sans 11
 GTK
 
+# Light top panel (like a normal desktop) via panel CSS
+cat > "$HOME/.config/gtk-3.0/gtk.css" <<'CSS'
+.xfce4-panel { background: rgba(255,255,255,.9); color: #222; }
+.xfce4-panel button { color: #222; }
+CSS
+
+# Dock pinned to bottom with smaller icons (fully on screen)
+mkdir -p "$HOME/.config/plank/dock1"
+cat > "$HOME/.config/plank/dock1/settings" <<'PLANK'
+[PlankDockPreferences]
+Position=3
+IconSize=40
+ZoomEnabled=false
+HideMode=0
+PLANK
+
 # XFCE channel settings written directly as XML (xfconfd is not running yet
 # during post-create, so xfconf-query cannot set these reliably):
 # - compositing OFF (on = black screen in VNC)
@@ -54,6 +70,7 @@ cat > "$XMLDIR/xfce4-desktop.xml" <<'XML'
       <property name="monitorVNC-0" type="empty">
         <property name="workspace0" type="empty">
           <property name="last-image" type="string" value="/usr/share/backgrounds/custom-wallpaper.jpg"/>
+          <property name="show-desktop-icons" type="bool" value="false"/>
         </property>
         <property name="workspace1" type="empty">
           <property name="last-image" type="string" value="/usr/share/backgrounds/custom-wallpaper.jpg"/>
@@ -106,7 +123,7 @@ cat > "$HOME/.config/autostart/files-home.desktop" <<'EOF'
 [Desktop Entry]
 Type=Application
 Name=Files
-Exec=sh -c "sleep 2; thunar ~"
+Exec=sh -c "sleep 5; thunar ~"
 Hidden=false
 NoDisplay=false
 X-GNOME-Autostart-enabled=true
