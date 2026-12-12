@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=App Store
+Comment=Install free apps
+Exec=python3 /usr/local/lib/free-desktops/appstore.py
+Icon=system-software-install
+Categories=System;
+Terminal=false

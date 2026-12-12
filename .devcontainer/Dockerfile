@@ -2,7 +2,7 @@ FROM ubuntu:22.04
 ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && \
     apt-get install -y tigervnc-standalone-server xfce4 xfce4-goodies plank novnc \
-      python3-websockify software-properties-common htop git curl sassc \
+      python3-websockify python3-gi gir1.2-gtk-3.0 software-properties-common htop git curl sassc \
       fonts-inter gedit eog gnome-calculator gtk2-engines-murrine dbus-x11 x11-utils && \
     (apt-get remove -y firefox || true) && \
     printf "Package: firefox*\nPin: release o=LP-PPA-mozillateam\nPin-Priority: 1001\n" | tee /etc/apt/preferences.d/mozilla-firefox && \
@@ -24,3 +24,5 @@ RUN for f in /usr/share/backgrounds/xfce/xfce-blue.jpg /usr/share/backgrounds/xf
       [ -d "$(dirname "$f")" ] && cp /usr/share/backgrounds/custom-wallpaper.jpg "$f" || true; \
     done; \
     mkdir -p /usr/share/backgrounds/xfce && cp /usr/share/backgrounds/custom-wallpaper.jpg /usr/share/backgrounds/xfce/custom-wallpaper.jpg
+COPY store/appstore.py /usr/local/lib/free-desktops/appstore.py
+COPY store/appstore.desktop /usr/share/applications/appstore.desktop
