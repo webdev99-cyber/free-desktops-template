@@ -22,6 +22,54 @@ gtk-icon-theme-name=Papirus
 gtk-font-name=Sans 11
 GTK
 
+# XFCE channel settings written directly as XML (xfconfd is not running yet
+# during post-create, so xfconf-query cannot set these reliably):
+# - compositing OFF (on = black screen in VNC)
+# - screensaver + lock OFF (on = black locked screen after idle)
+# - wallpaper on the TigerVNC monitor (monitorVNC-0, workspaces 0-3)
+XMLDIR="$HOME/.config/xfce4/xfconf/xfce-perchannel-xml"
+mkdir -p "$XMLDIR"
+cat > "$XMLDIR/xfwm4.xml" <<'XML'
+<?xml version="1.0" encoding="UTF-8"?>
+<channel name="xfwm4" version="1.0">
+  <property name="general" type="empty">
+    <property name="use_compositing" type="bool" value="false"/>
+  </property>
+</channel>
+XML
+cat > "$XMLDIR/xfce4-screensaver.xml" <<'XML'
+<?xml version="1.0" encoding="UTF-8"?>
+<channel name="xfce4-screensaver" version="1.0">
+  <property name="saver" type="empty">
+    <property name="enabled" type="bool" value="false"/>
+    <property name="lock-enabled" type="bool" value="false"/>
+  </property>
+</channel>
+XML
+cat > "$XMLDIR/xfce4-desktop.xml" <<'XML'
+<?xml version="1.0" encoding="UTF-8"?>
+<channel name="xfce4-desktop" version="1.0">
+  <property name="backdrop" type="empty">
+    <property name="screen0" type="empty">
+      <property name="monitorVNC-0" type="empty">
+        <property name="workspace0" type="empty">
+          <property name="last-image" type="string" value="/usr/share/backgrounds/custom-wallpaper.jpg"/>
+        </property>
+        <property name="workspace1" type="empty">
+          <property name="last-image" type="string" value="/usr/share/backgrounds/custom-wallpaper.jpg"/>
+        </property>
+        <property name="workspace2" type="empty">
+          <property name="last-image" type="string" value="/usr/share/backgrounds/custom-wallpaper.jpg"/>
+        </property>
+        <property name="workspace3" type="empty">
+          <property name="last-image" type="string" value="/usr/share/backgrounds/custom-wallpaper.jpg"/>
+        </property>
+      </property>
+    </property>
+  </property>
+</channel>
+XML
+
 # Wallpaper via xfconf for the common virtual monitor names (best effort;
 # the Dockerfile also overwrote XFCE's default wallpaper file)
 for mon in Virtual-1 Virtual1 monitorVirtual1 virtual1; do
